@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kunal Pawar | B.Tech IoT & Analyst Portfolio</title>
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              black: '#030308',
+              dark: '#08081a',
+              darker: '#050510',
+              blue: '#00d2ff',
+              purple: '#9d4edd',
+              cyan: '#00f5d4',
+              pink: '#ff007f',
+              accent: '#3c096c',
+              text: '#e2e8f0'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          animation: {
+            'spin-slow': 'spin 16s linear infinite',
+            'spin-reverse': 'spin-reverse 20s linear infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite'
+          },
+          keyframes: {
+            'spin-reverse': {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' }
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Master Styles -->
+  <style type="text/css">
+    /* Custom Slim Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030308;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #00d2ff, #9d4edd);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f5d4;
+    }
+
+    /* Glassmorphism Classes */
+    .glass-card {
+      background: rgba(10, 10, 28, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+    }
+    .glass-card:hover {
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      box-shadow: 0 10px 40px -10px rgba(0, 210, 255, 0.15);
+    }
+    
+    .glass-navbar {
+      background: rgba(3, 3, 10, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Cybermatic Tech Grid Background Pattern */
+    .tech-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+
+    /* Neon Accents & Shadows */
+    .neon-text-cyan {
+      text-shadow: 0 0 10px rgba(0, 210, 255, 0.6), 0 0 3px rgba(0, 210, 255, 0.2);
+    }
+    .neon-text-purple {
+      text-shadow: 0 0 10px rgba(157, 78, 221, 0.6), 0 0 3px rgba(157, 78, 221, 0.2);
+    }
+    .neon-glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.25);
+    }
+    .neon-glow-purple {
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.25);
+    }
+
+    /* Hide default cursor on desktop */
+    @media (min-width: 1024px) {
+      body {
+        cursor: none;
+      }
+      a, button, select, input, textarea, [data-interactive] {
+        cursor: none;
+      }
+    }
+
+    /* Sliding navigation line marker */
+    .nav-marker {
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Smooth typing blinker animation */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-cyber-black text-cyber-text font-sans overflow-x-hidden antialiased selection:bg-cyber-purple selection:text-white">
+
+  <!-- ==================== CUSTOM INTELLIGENT CURSOR ==================== -->
+  <div id="cursor-outer" class="hidden lg:block fixed w-8 h-8 rounded-full border border-cyber-blue pointer-events-none -translate-x-1/2 -translate-y-1/2 z-[9999] transition-all duration-75 ease-out opacity-0"></div>
+  <div id="cursor-inner" class="hidden lg:block fixed w-2.5 h-2.5 rounded-full bg-cyber-cyan pointer-events-none -translate-x-1/2 -translate-y-1/2 z-[9999] opacity-0"></div>
+
+  <!-- ==================== TECH NETWORK INTERACTIVE BACKGROUND ==================== -->
+  <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-[1]"></canvas>
+  <div class="fixed top-0 left-0 w-full h-full pointer-events-none tech-grid z-[2] opacity-40"></div>
+  
+  <!-- Aurora Atmosphere Overlays -->
+  <div class="fixed top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full filter blur-[120px] bg-cyber-pink opacity-5 pointer-events-none z-[2]"></div>
+  <div class="fixed bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full filter blur-[120px] bg-cyber-blue opacity-5 pointer-events-none z-[2]"></div>
+
+  <!-- ==================== IMMERSIVE LOADER SEQUENCE ==================== -->
+  <div id="loader-screen" class="fixed inset-0 bg-cyber-black z-[99999] flex flex-col items-center justify-center font-mono select-none px-6">
+    <div class="relative flex flex-col items-center max-w-lg w-full">
+      <!-- Glow Monogram -->
+      <div class="relative mb-8 group">
+        <div class="absolute -inset-1 rounded-lg bg-gradient-to-r from-cyber-blue to-cyber-purple opacity-75 blur-md animate-pulse"></div>
+        <div class="relative bg-cyber-dark px-8 py-6 rounded-lg border border-white/10 flex items-center justify-center">
+          <span class="text-4xl font-display font-medium tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyber-blue via-cyber-cyan to-cyber-purple">KP</span>
+        </div>
+      </div>
+      
+      <!-- Tech Terminals -->
+      <div class="w-full text-left text-xs text-cyber-blue/60 border border-cyber-blue/10 bg-cyber-dark/40 p-4 rounded-md mb-6 h-28 overflow-hidden relative">
+        <div id="loader-terminal-lines" class="space-y-1">
+          <div>&gt; SYSTEM CORE ONLINE. INIT PROTOCOLS...</div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-cyber-dark to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Progressive Loading Counter -->
+      <div class="w-full flex items-center justify-between text-xs tracking-widest mb-2 font-semibold">
+        <span class="text-cyber-cyan/90">TRANSMISSION PIPELINE</span>
+        <span id="loader-percentage" class="text-cyber-purple">00%</span>
+      </div>
+      
+      <!-- Progress Line Bar -->
+      <div class="w-full h-[3px] bg-white/5 rounded-full overflow-hidden mb-2">
+        <div id="loader-progress-bar" class="w-0 h-full bg-gradient-to-r from-cyber-blue via-cyber-cyan to-cyber-purple transition-all duration-300"></div>
+      </div>
+      <div class="text-[9px] text-zinc-600 uppercase tracking-widest">ESTABLISHING INTERFACE CONCURRENCY</div>
+    </div>
+  </div>
+
+  <!-- ==================== PREMIUM FLOATING NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-navbar">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Logo Monogram -->
+      <a href="#home" class="flex items-center space-x-3 group relative" data-interactive>
+        <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-cyber-cyan transition-colors">
+          Kunal<span class="text-cyber-blue">Pawar</span>
+        </span>
+        <div class="flex items-center space-x-1 px-2 py-0.5 rounded border border-cyber-cyan/30 bg-cyber-cyan/10 text-[9px] font-mono tracking-widest text-cyber-cyan animate-pulse">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan inline-block"></span>
+          <span>IOT HUB</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav List -->
+      <nav class="hidden lg:flex items-center space-x-8 relative">
+        <!-- Indicator Sliding Line -->
+        <div id="nav-indicator" class="absolute bottom-[-10px] left-0 h-[2.5px] rounded-full bg-gradient-to-r from-cyber-blue to-cyber-cyan shadow-[0_0_10px_rgba(0,210,255,0.8)] opacity-0 nav-marker"></div>
+        
+        <a href="#home" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Home</a>
+        <a href="#about" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>About</a>
+        <a href="#skills" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Skills</a>
+        <a href="#projects" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Projects</a>
+        <a href="#experience" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Experience</a>
+        <a href="#certifications" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Certifications</a>
+        <a href="#contact" class="nav-item text-sm font-display tracking-wider font-medium text-zinc-400 hover:text-white transition-colors" data-interactive>Contact</a>
+      </nav>
+
+      <!-- Connection Status Dock -->
+      <div class="hidden lg:flex items-center space-x-4 font-mono text-[10px] text-zinc-500">
+        <div class="flex items-center space-x-1">
+          <span>PORT:</span>
+          <span class="text-cyber-blue">3000</span>
+        </div>
+        <div class="w-1 h-3 bg-zinc-800"></div>
+        <div class="flex items-center space-x-1">
+          <span>PING:</span>
+          <span id="ping-rate" class="text-cyber-cyan font-bold">12 ms</span>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-toggle" class="lg:hidden flex flex-col justify-between w-6 h-4 text-white z-50 focus:outline-none" data-interactive>
+        <span class="w-full h-[1.5px] bg-white transition-transform duration-300 origin-top-left"></span>
+        <span class="w-full h-[1.5px] bg-white transition-opacity duration-300"></span>
+        <span class="w-full h-[1.5px] bg-white transition-transform duration-300 origin-bottom-left"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Menu -->
+  <div id="mobile-menu" class="fixed inset-0 bg-cyber-black/95 backdrop-blur-2xl z-40 flex flex-col justify-center items-center space-y-8 font-display text-2xl tracking-widest text-zinc-400 opacity-0 pointer-events-none transition-all duration-300">
+    <a href="#home" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>HOME</a>
+    <a href="#about" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>ABOUT</a>
+    <a href="#skills" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>SKILLS</a>
+    <a href="#projects" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>PROJECTS</a>
+    <a href="#experience" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>EXPERIENCE</a>
+    <a href="#certifications" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>CERTIFICATIONS</a>
+    <a href="#contact" class="mobile-item hover:text-white hover:neon-text-cyan transition-all" data-interactive>CONTACT</a>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-32 pb-20 px-6 overflow-hidden md:px-12 z-10">
+    <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Text introduction details -->
+      <div class="lg:col-span-7 flex flex-col text-left space-y-6">
+        
+        <!-- Welcome grid tag -->
+        <div class="flex items-center space-x-2 w-fit bg-cyber-purple/10 border border-cyber-purple/35 rounded-full px-4 py-1.5 text-xs font-mono text-cyber-purple font-semibold tracking-wider neon-glow-purple">
+          <i class="fa-solid fa-microchip animate-pulse"></i>
+          <span>INTERNET OF THINGS PRACTITIONER</span>
+        </div>
+        
+        <!-- Main Name -->
+        <div class="space-y-1">
+          <h1 class="font-display font-bold text-5xl sm:text-6xl xl:text-7xl leading-none text-white select-none whitespace-nowrap">
+            Kunal Pawar
+          </h1>
+          <div class="h-1 lg:h-1.5 w-32 bg-gradient-to-r from-cyber-blue to-cyber-cyan items-center mt-2"></div>
+        </div>
+
+        <!-- Adaptive Typing Text -->
+        <div class="font-mono text-lg sm:text-2xl text-zinc-400 flex items-center h-8">
+          <span class="text-cyber-cyan font-bold mr-2">&gt;</span>
+          <span id="dynamic-typing" class="text-white/90 typing-cursor" data-typing-strings='["IoT Developer", "Data Analyst", "Business Analyst", "Tech Enthusiast"]'></span>
+        </div>
+
+        <!-- Description Paragraph -->
+        <p class="text-zinc-400 font-sans text-sm sm:text-base leading-relaxed max-w-xl">
+          Crafting next-generation sensor architectures and responsive telemetry ecosystems. Merging digital device grids with intelligent deep analytical pipelines.
+        </p>
+
+        <!-- Social Icons Dock -->
+        <div class="flex items-center space-x-4 pt-2">
+          <a href="https://www.linkedin.com/in/kpawar-profile/" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-zinc-900/40 text-zinc-400 hover:text-cyber-cyan hover:border-cyber-cyan hover:neon-glow-cyan transition-all" data-interactive title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+          <a href="https://github.com/kpawar-profile" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-zinc-900/40 text-zinc-400 hover:text-cyber-cyan hover:border-cyber-cyan hover:neon-glow-cyan transition-all" data-interactive title="GitHub">
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+          <a href="mailto:kp961704@gmail.com" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-zinc-900/40 text-zinc-400 hover:text-cyber-cyan hover:border-cyber-cyan hover:neon-glow-cyan transition-all" data-interactive title="Email">
+            <i class="fa-solid fa-envelope text-lg"></i>
+          </a>
+          <a href="tel:+919617049931" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-zinc-900/40 text-zinc-400 hover:text-cyber-cyan hover:border-cyber-cyan hover:neon-glow-cyan transition-all" data-interactive title="Phone">
+            <i class="fa-solid fa-phone text-lg"></i>
+          </a>
+        </div>
+
+        <!-- Action Call Buttons -->
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#projects" class="relative group px-6 py-3.5 rounded bg-gradient-to-r from-cyber-blue to-cyber-cyan text-cyber-black font-display font-bold text-sm tracking-wider uppercase overflow-hidden transition-all shadow-[0_0_20px_rgba(0,210,0,0.15)] focus:ring-2 focus:ring-cyber-cyan block" data-interactive>
+            <span class="absolute top-0 left-0 w-full h-full bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"></span>
+            EXPLORE PROJECTS
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded border border-white/10 hover:border-cyber-purple/50 bg-white/5 font-display font-bold text-sm tracking-wider uppercase text-white hover:bg-cyber-purple/10 hover:neon-glow-purple transition-all block" data-interactive>
+            SECURE LINK
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Interactive 3D IoT Visualizer SVG Avatar Grid -->
+      <div class="lg:col-span-5 flex justify-center items-center select-none mt-8 lg:mt-0 relative group">
+        <!-- Floating Aura Glow -->
+        <div class="absolute w-[18rem] h-[18rem] bg-cyber-blue opacity-15 rounded-full blur-[50px] animate-pulse-slow"></div>
+        
+        <!-- High-tech rotating rings -->
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full flex items-center justify-center p-6 border border-white/5 bg-cyber-dark/20 backdrop-blur-md">
+          
+          <!-- Infinite Outer Rotation Tech Ticks -->
+          <svg class="absolute inset-0 w-full h-full animate-spin-slow text-cyber-blue/30" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6" />
+          </svg>
+          
+          <!-- Reverse Direction Inner Matrix Rings -->
+          <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] animate-spin-reverse text-cyber-purple/40" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="1" stroke-dasharray="40 10 20 10" />
+            <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 4" />
+          </svg>
+          
+          <!-- Middle Solid Orbit -->
+          <div class="absolute inset-16 rounded-full border border-white/10 flex items-center justify-center bg-cyber-black/50 overflow-hidden">
+            <!-- Interacting Core Grid Matrix -->
+            <div class="absolute inset-0 bg-transparent opacity-20 flex flex-col justify-around p-3">
+              <div class="flex justify-around"><span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan"></span><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span></div>
+              <div class="flex justify-around"><span class="w-1.5 h-1.5 rounded-full bg-cyber-pink"></span><span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span></div>
+            </div>
+            
+            <!-- Floating Holographic Digital Icon -->
+            <div class="z-10 flex flex-col items-center justify-center space-y-2 animate-float">
+              <i class="fa-solid fa-microchip text-4xl sm:text-5xl text-cyber-cyan neon-text-cyan"></i>
+              <span class="font-mono text-[9px] tracking-[0.25em] text-cyan-400 font-bold uppercase animate-pulse">CORE LINKED</span>
+            </div>
+          </div>
+          
+          <!-- Outer Floating Radar Sweeper Dots -->
+          <div class="absolute top-[10%] left-[20%] w-4 h-4 bg-cyber-cyan rounded-full animate-ping"></div>
+          <div class="absolute bottom-[10%] right-[20%] w-3 h-3 bg-cyber-purple rounded-full blur-[1px]"></div>
+          
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mouse Scroll Indicator -->
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-white transition-colors flex flex-col items-center space-y-2 text-xs font-mono tracking-widest uppercase z-10" data-interactive>
+      <span>SCROLL VECTOR</span>
+      <div class="w-5 h-8 rounded-full border border-zinc-600 flex justify-center p-1.5">
+        <div class="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="relative py-28 px-6 lg:px-12 z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Gradient Section Title -->
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-blue select-none font-semibold">01 // CLASSIFIED INTEL</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">About Pawar</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-blue to-cyber-purple"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="glass-card p-8 rounded-xl relative overflow-hidden">
+            <!-- Highlight Accent overlay -->
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-cyber-blue/10 rounded-full blur-xl"></div>
+            
+            <p class="text-zinc-300 font-sans text-base leading-relaxed mb-6">
+              Kunal Pawar is a B.Tech Internet of Things student at <b class="text-white hover:text-cyber-cyan transition-colors">Madhav Institute of Technology and Science (MITS), Gwalior</b> (2022 – 2026) with strong interests in Data Analytics, IoT Systems, Business Analysis, and Automation. Passionate about solving real-world problems using technology and data-driven solutions.
+            </p>
+            <p class="text-zinc-400 font-sans text-sm leading-relaxed">
+              With an analytical mindset and engineering foundation, Kunal approaches telemetry and physical setups not just as hardware, but as source-nodes for structural business intelligence, transforming millions of data records into clear dashboards and quality-assurance systems.
+            </p>
+          </div>
+
+          <!-- Structured Info Grid -->
+          <div class="grid grid-cols-2 gap-4 font-mono text-xs">
+            <div class="p-4 border border-white/5 bg-cyber-dark/40 rounded flex items-center space-x-3">
+              <i class="fa-solid fa-location-dot text-cyber-pink text-base"></i>
+              <div>
+                <p class="text-zinc-500 uppercase tracking-wider">LOCATION</p>
+                <p class="text-white">Gwalior, MP, India</p>
+              </div>
+            </div>
+            <div class="p-4 border border-white/5 bg-cyber-dark/40 rounded flex items-center space-x-3">
+              <i class="fa-solid fa-graduation-cap text-cyber-cyan text-base"></i>
+              <div>
+                <p class="text-zinc-500 uppercase tracking-wider">EDUCATION</p>
+                <p class="text-white">B.Tech IoT Student</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counting Stats Card Grid -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4 reveal">
+          
+          <div class="glass-card p-6 rounded-lg text-center flex flex-col justify-center items-center space-y-1 relative group overflow-hidden">
+            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-cyan/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+            <h3 class="font-display font-extrabold text-4xl text-cyber-cyan neon-text-cyan scroll-counter" data-target="15">0</h3>
+            <p class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">PROJECTS COMPLETED</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-lg text-center flex flex-col justify-center items-center space-y-1 relative group overflow-hidden">
+            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-purple/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+            <h3 class="font-display font-extrabold text-4xl text-cyber-purple neon-text-purple scroll-counter" data-target="10">0</h3>
+            <p class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">CERTIFICATIONS</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-lg text-center flex flex-col justify-center items-center space-y-1 relative group overflow-hidden">
+            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-pink/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+            <h3 class="font-display font-extrabold text-4xl text-cyber-pink scroll-counter" data-target="2">0</h3>
+            <p class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">INTERNSHIPS HELD</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-lg text-center flex flex-col justify-center items-center space-y-1 relative group overflow-hidden">
+            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-blue/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+            <h3 class="font-display font-extrabold text-4xl text-cyber-blue scroll-counter" data-target="4">0</h3>
+            <p class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">LEADERSHIP ROLES</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION TIMELINE ==================== -->
+  <section class="relative py-20 px-6 lg:px-12 z-10 bg-cyber-darker bg-opacity-30">
+    <div class="max-w-4xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-purple select-none font-semibold">02 // ACADEMIC PROFILE</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Academic Journey</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-purple to-cyber-pink"></div>
+      </div>
+
+      <!-- Compact Vertical Timeline -->
+      <div class="relative pl-6 border-l-2 border-cyber-blue/20 space-y-12">
+        
+        <!-- Timeline Completion Line (gsap scaling fill) -->
+        <div id="timeline-scroll-bar" class="absolute top-0 left-[-2px] w-[2px] h-0 bg-gradient-to-b from-cyber-blue via-cyber-cyan to-cyber-purple"></div>
+
+        <!-- Node 1 -->
+        <div class="relative reveal group">
+          <!-- Timeline active pulsing ring -->
+          <div class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full border-2 border-cyber-cyan bg-cyber-black flex items-center justify-center transition-all group-hover:bg-cyber-cyan">
+            <div class="w-1 h-1 bg-cyber-cyan rounded-full group-hover:bg-cyber-black"></div>
+          </div>
+          
+          <div class="glass-card p-6 rounded-xl relative transition-all duration-300 transform group-hover:translate-x-1" data-tilt>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-white">Bachelor of Technology (Internet of Things)</h3>
+              <span class="font-mono text-xs text-cyber-cyan px-2 py-0.5 rounded border border-cyber-cyan/20 bg-cyber-cyan/10 self-start sm:self-center mt-1 sm:mt-0">2022 – 2026</span>
+            </div>
+            <p class="text-zinc-300 text-sm mb-4">Madhav Institute of Technology and Science (MITS), Gwalior</p>
+            <div class="flex items-center space-x-1 text-xs font-mono text-zinc-500">
+              <span class="text-white font-bold">CGPA:</span>
+              <span class="text-cyber-cyan hover:underline">8.02</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="relative reveal group">
+          <div class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full border-2 border-cyber-blue bg-cyber-black flex items-center justify-center transition-all group-hover:bg-cyber-blue">
+            <div class="w-1 h-1 bg-cyber-blue rounded-full group-hover:bg-cyber-black"></div>
+          </div>
+          
+          <div class="glass-card p-6 rounded-xl relative transition-all duration-300 transform group-hover:translate-x-1" data-tilt>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-white">Class XII (Mathematics)</h3>
+              <span class="font-mono text-xs text-cyber-blue px-2 py-0.5 rounded border border-cyber-blue/20 bg-cyber-blue/10 self-start sm:self-center mt-1 sm:mt-0">2020 – 2021</span>
+            </div>
+            <p class="text-zinc-300 text-sm mb-4">SDM Higher Secondary School</p>
+            <div class="flex items-center space-x-1 text-xs font-mono text-zinc-500">
+              <span class="text-white font-bold">AGGREGATE:</span>
+              <span class="text-cyber-blue">93.6%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 3 -->
+        <div class="relative reveal group">
+          <div class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full border-2 border-cyber-purple bg-cyber-black flex items-center justify-center transition-all group-hover:bg-cyber-purple">
+            <div class="w-1 h-1 bg-cyber-purple rounded-full group-hover:bg-cyber-black"></div>
+          </div>
+          
+          <div class="glass-card p-6 rounded-xl relative transition-all duration-300 transform group-hover:translate-x-1" data-tilt>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-white">Class X</h3>
+              <span class="font-mono text-xs text-cyber-purple px-2 py-0.5 rounded border border-cyber-purple/20 bg-cyber-purple/10 self-start sm:self-center mt-1 sm:mt-0">2018 – 2019</span>
+            </div>
+            <p class="text-zinc-300 text-sm mb-4">Little Flower Higher Secondary School</p>
+            <div class="flex items-center space-x-1 text-xs font-mono text-zinc-500">
+              <span class="text-white font-bold">AGGREGATE:</span>
+              <span class="text-cyber-purple">92%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS MATRIX ==================== -->
+  <section id="skills" class="relative py-28 px-6 lg:px-12 z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-cyan select-none font-semibold">03 // SKILL NODES</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Technical Architecture</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-cyan to-cyber-blue"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Programming & Core Systems -->
+        <div class="glass-card p-6 rounded-xl flex flex-col space-y-6 reveal">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4">
+            <h3 class="font-display font-bold text-lg text-white">Core Languages & DB</h3>
+            <i class="fa-solid fa-code text-cyber-cyan text-lg"></i>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Skill 1 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">Python</span>
+                <span class="text-cyber-cyan font-bold">90%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-cyan rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="90%"></div>
+              </div>
+            </div>
+            <!-- Skill 2 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">MySQL</span>
+                <span class="text-cyber-cyan font-bold">85%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-cyan rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="85%"></div>
+              </div>
+            </div>
+            <!-- Skill 3 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">DBMS & OOPs</span>
+                <span class="text-cyber-cyan font-bold">80%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-cyan rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry & Edge IoT -->
+        <div class="glass-card p-6 rounded-xl flex flex-col space-y-6 reveal">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4">
+            <h3 class="font-display font-bold text-lg text-white">Hardware & Telemetry</h3>
+            <i class="fa-solid fa-microchip text-cyber-purple text-lg"></i>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Skill 1 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">IoT Systems Architecture</span>
+                <span class="text-cyber-purple font-bold">85%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-purple rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="85%"></div>
+              </div>
+            </div>
+            <!-- Skill 2 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">ESP32 & Sensors Integration</span>
+                <span class="text-cyber-purple font-bold">90%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-purple rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="90%"></div>
+              </div>
+            </div>
+            <!-- Skill 3 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">Automation Scripts</span>
+                <span class="text-cyber-purple font-bold">80%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-purple rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data analytics & UI -->
+        <div class="glass-card p-6 rounded-xl flex flex-col space-y-6 reveal">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4">
+            <h3 class="font-display font-bold text-lg text-white">Business Intelligence</h3>
+            <i class="fa-solid fa-chart-column text-cyber-pink text-lg"></i>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Skill 1 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">Power BI Visualization</span>
+                <span class="text-cyber-pink font-bold">85%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-pink rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="85%"></div>
+              </div>
+            </div>
+            <!-- Skill 2 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">Data Analysis (MS Excel)</span>
+                <span class="text-cyber-pink font-bold">90%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-pink rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="90%"></div>
+              </div>
+            </div>
+            <!-- Skill 3 -->
+            <div class="space-y-1 group">
+              <div class="flex justify-between text-xs font-mono text-zinc-400">
+                <span class="group-hover:text-white transition-colors">Frontend (HTML/CSS/JS)</span>
+                <span class="text-cyber-pink font-bold">75%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-pink rounded-full transition-all duration-1000 scale-x-0 origin-left hover-skill-bar" data-width="75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SHOWCASE ==================== -->
+  <section id="projects" class="relative py-28 px-6 lg:px-12 z-10 bg-cyber-darker bg-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-pink select-none font-semibold">04 // SYSTEMS LAB</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Hardware & Software Deployments</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-pink to-cyber-purple"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Project 1: Smart Agriculture (With fully working mock indicators!) -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col space-y-6 reveal relative overflow-hidden group" data-tilt>
+          <div class="absolute -top-12 -right-12 w-28 h-28 bg-cyber-cyan/5 rounded-full blur-2xl"></div>
+          
+          <div class="flex justify-between items-start">
+            <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">SYS_01 // IOT SYSTEM</span>
+            <div class="px-2 py-0.5 rounded border border-cyber-cyan/20 bg-cyber-cyan/10 font-mono text-[9px] text-cyber-cyan animate-pulse">ACTIVE LINK</div>
+          </div>
+          
+          <div class="space-y-2">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-cyber-cyan transition-colors">IoT-based Smart Agriculture System</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Automated climate monitoring and irrigation ecosystem utilizing Node MCU and dual-alert systems.</p>
+          </div>
+
+          <!-- Interactive Agri Panel Interface -->
+          <div class="border border-white/5 bg-cyber-dark p-4 rounded-xl flex flex-col space-y-4 font-mono text-xs">
+            <div class="flex justify-between items-center text-[10px] border-b border-white/5 pb-2">
+              <span class="text-zinc-500">LIVE CONTROLLER // ESP32</span>
+              <span id="agri-status" class="text-cyber-cyan flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-bounce-slow"></span>
+                STANDBY_OK
+              </span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3 text-[11px]">
+              <div class="space-y-1">
+                <p class="text-zinc-500 text-[9px]">SOIL MOISTURE</p>
+                <div class="flex items-center space-x-2">
+                  <input id="moisture-range" type="range" min="10" max="90" value="55" class="w-full accent-cyber-blue" data-interactive>
+                  <span id="moisture-val" class="text-white font-bold">55%</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <p class="text-zinc-500 text-[9px]">PUMP RELAY</p>
+                <div id="pump-status" class="px-2 py-1 rounded bg-zinc-800 text-zinc-400 font-bold border border-zinc-700 text-center uppercase">IDLE</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="rain-trigger" class="px-3 py-1.5 rounded bg-cyber-cyan/10 border border-cyber-cyan/20 hover:bg-cyber-cyan/20 text-cyber-cyan text-[10px] uppercase font-bold" data-interactive>
+                Toggle Synthetic Rain
+              </button>
+              <button id="agri-alert" class="px-3 py-1.5 rounded bg-zinc-800 text-zinc-500 border border-zinc-700 text-[10px] uppercase font-bold cursor-not-allowed" disabled>
+                RAIN_SHIELD: OPEN
+              </button>
+            </div>
+            
+            <!-- SQL Console logs -->
+            <div class="text-[9px] text-zinc-600 bg-black/40 p-2 rounded border border-white/5 font-mono h-14 overflow-hidden relative leading-relaxed select-all">
+              <div id="agri-console">INSERT INTO telemetry_log(moisture, pump) VALUES(55, 'OFF');</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">ESP32</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">DHT11</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">MySQL</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Wi-Fi Telemetry</span>
+          </div>
+        </div>
+
+        <!-- Project 2: ToDo List Application (Fully interactive!) -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col space-y-6 reveal relative overflow-hidden group" data-tilt>
+          <div class="absolute -top-12 -right-12 w-28 h-28 bg-cyber-purple/5 rounded-full blur-2xl"></div>
+          
+          <div class="flex justify-between items-start">
+            <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">SYS_02 // SYSTEM SHELL</span>
+            <div class="px-2 py-0.5 rounded border border-cyber-purple/20 bg-cyber-purple/10 font-mono text-[9px] text-cyber-purple animate-pulse">SANDBOX_LIVE</div>
+          </div>
+          
+          <div class="space-y-2">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-cyber-purple transition-colors">To Do List Application</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Interactive utility showing localized index serialization and persistent JSON storage.</p>
+          </div>
+
+          <!-- Fully functional Todo sandbox -->
+          <div class="border border-white/5 bg-cyber-dark p-4 rounded-xl flex flex-col space-y-4 font-mono text-xs">
+            <div id="todo-box" class="flex flex-col space-y-2 h-40 overflow-y-auto pr-1">
+              <!-- Inline items -->
+              <div class="flex items-center justify-between p-2 border border-white/5 bg-cyber-black/50 rounded text-[11px]">
+                <div class="flex items-center space-x-2">
+                  <input type="checkbox" checked class="accent-cyber-purple">
+                  <span class="text-zinc-500 line-through">Compile analytical IoT dashboard</span>
+                </div>
+                <button class="text-zinc-600 hover:text-cyber-pink" data-interactive onclick="this.parentElement.remove()"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+              <div class="flex items-center justify-between p-2 border border-white/5 bg-cyber-black/50 rounded text-[11px]">
+                <div class="flex items-center space-x-2">
+                  <input type="checkbox" class="accent-cyber-purple">
+                  <span>Prepare MITS presentation</span>
+                </div>
+                <button class="text-zinc-600 hover:text-cyber-pink" data-interactive onclick="this.parentElement.remove()"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+            </div>
+            
+            <div class="flex gap-2">
+              <input id="todo-input" type="text" placeholder="Add task to terminal..." class="flex-1 bg-cyber-black/50 border border-white/10 px-3 py-2 rounded focus:outline-none focus:border-cyber-purple" data-interactive>
+              <button id="todo-add" class="px-4 py-2 bg-cyber-purple rounded hover:bg-cyber-purple/80 text-white font-bold flex items-center justify-center font-sans" data-interactive>ADD</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Python</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Tkinter</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">JSON DB</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">File IO</span>
+          </div>
+        </div>
+
+        <!-- Project 3: Interactive Sales Data Dashboard (With interactive charts SVG!) -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col space-y-6 reveal relative overflow-hidden group" data-tilt>
+          <div class="absolute -top-12 -right-12 w-28 h-28 bg-cyber-pink/5 rounded-full blur-2xl"></div>
+          
+          <div class="flex justify-between items-start">
+            <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">SYS_03 // BI SYSTEM</span>
+            <div class="px-2 py-0.5 rounded border border-cyber-pink/20 bg-cyber-pink/10 font-mono text-[9px] text-cyber-pink animate-pulse">RENDER_ACTIVE</div>
+          </div>
+          
+          <div class="space-y-2">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-cyber-pink transition-colors">Interactive Sales Dashboard</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Power BI styled visualization depicting interactive trends, margins and metric filtering.</p>
+          </div>
+
+          <!-- Interactive Power BI Chart Model -->
+          <div class="border border-white/5 bg-cyber-dark p-4 rounded-xl flex flex-col space-y-4 font-mono text-xs">
+            <div class="flex justify-between items-center text-[10px] border-b border-white/5 pb-2">
+              <span class="text-zinc-500">SALES INTELLIGENCE MODEL</span>
+              <div class="flex space-x-1" id="chart-filters">
+                <button class="px-1.5 py-0.5 rounded bg-cyber-pink text-white text-[9px]" data-filter="east" data-interactive>EAST</button>
+                <button class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px]" data-filter="west" data-interactive>WEST</button>
+              </div>
+            </div>
+            
+            <!-- SVG Vector Bar Chart -->
+            <div class="relative h-28 flex items-end justify-around border-b border-white/10 pb-1">
+              <!-- Grid assist lines -->
+              <div class="absolute inset-x-0 top-1/4 border-t border-white/5"></div>
+              <div class="absolute inset-x-0 top-2/4 border-t border-white/5"></div>
+              <div class="absolute inset-x-0 top-3/4 border-t border-white/5"></div>
+              
+              <!-- Bar 1 -->
+              <div class="flex flex-col items-center space-y-1 w-10">
+                <div id="bar-1" class="w-6 bg-gradient-to-t from-cyber-pink/40 to-cyber-pink rounded-t transition-all duration-500" style="height: 60px;"></div>
+                <span class="text-[8px] text-zinc-600">Q1</span>
+              </div>
+              <!-- Bar 2 -->
+              <div class="flex flex-col items-center space-y-1 w-10">
+                <div id="bar-2" class="w-6 bg-gradient-to-t from-cyber-pink/40 to-cyber-pink rounded-t transition-all duration-500" style="height: 45px;"></div>
+                <span class="text-[8px] text-zinc-600">Q2</span>
+              </div>
+              <!-- Bar 3 -->
+              <div class="flex flex-col items-center space-y-1 w-10">
+                <div id="bar-3" class="w-6 bg-gradient-to-t from-cyber-pink/40 to-cyber-pink rounded-t transition-all duration-500" style="height: 80px;"></div>
+                <span class="text-[8px] text-zinc-600">Q3</span>
+              </div>
+              <!-- Bar 4 -->
+              <div class="flex flex-col items-center space-y-1 w-10">
+                <div id="bar-4" class="w-6 bg-gradient-to-t from-cyber-pink/30 to-cyber-pink rounded-t transition-all duration-500" style="height: 90px;"></div>
+                <span class="text-[8px] text-zinc-600">Q4</span>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center text-[10px]">
+              <span class="text-zinc-500">AGGREGATE REVENUE:</span>
+              <span id="revenue-sum" class="text-cyber-pink font-bold">$420K INC</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Power BI</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">DAX Query</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">ETL</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Sales Analytics</span>
+          </div>
+        </div>
+
+        <!-- Project 4: Python Banking & Student Record Systems (With custom interactive typing console command shell!) -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col space-y-6 reveal relative overflow-hidden group" data-tilt>
+          <div class="absolute -top-12 -right-12 w-28 h-28 bg-cyber-blue/5 rounded-full blur-2xl"></div>
+          
+          <div class="flex justify-between items-start">
+            <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">SYS_04 // CONSOLE ENGINE</span>
+            <div class="px-2 py-0.5 rounded border border-cyber-blue/20 bg-cyber-blue/10 font-mono text-[9px] text-cyber-blue animate-pulse">SHELL_LINK</div>
+          </div>
+          
+          <div class="space-y-2">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-cyber-blue transition-colors">Python Record Engines</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Binary file adapters executing index-bound CRUD and structural balance indexing.</p>
+          </div>
+
+          <!-- Console execution simulator -->
+          <div class="border border-white/5 bg-cyber-dark p-4 rounded-xl flex flex-col space-y-3 font-mono text-xs">
+            <div class="flex justify-between items-center text-[10px] border-b border-white/5 pb-2">
+              <span class="text-zinc-500">MOCK INDUSTRIAL PYTHON SHELL</span>
+              <span class="text-cyber-blue font-bold">V1.0.4 ONLINE</span>
+            </div>
+            
+            <div class="bg-black/50 p-3 rounded h-24 overflow-y-auto space-y-1.5 text-[10px] text-zinc-400 hover:text-white transition-colors" id="python-log">
+              <div>&gt; ready system listener.</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button id="shell-crud" class="px-2 py-1.5 rounded border border-white/10 hover:border-cyber-blue hover:text-cyber-blue bg-zinc-900/40 text-[9px] uppercase font-bold" data-interactive>
+                Run Sync (CRUD)
+              </button>
+              <button id="shell-bank" class="px-2 py-1.5 rounded border border-white/10 hover:border-cyber-blue hover:text-cyber-blue bg-zinc-900/40 text-[9px] uppercase font-bold" data-interactive>
+                Simulate Account
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Python 3</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">File Adaptors</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">CRUD Engine</span>
+            <span class="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/5 bg-zinc-900/50">Hashing</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE INTERNSHIPS ==================== -->
+  <section id="experience" class="relative py-28 px-6 lg:px-12 z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-blue select-none font-semibold">05 // WORK LOGS</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Experience Profile</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-blue to-cyber-cyan"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Tech Mahindra -->
+        <div class="glass-card p-8 rounded-2xl flex flex-col justify-between reveal group" data-tilt>
+          <div class="space-y-6">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-mono text-xs text-cyber-blue font-bold uppercase tracking-widest mb-1 block">Data Analytics & AI Intern</span>
+                <h3 class="font-display font-bold text-xl text-white">Tech Mahindra Ltd.</h3>
+              </div>
+              <span class="font-mono text-xs text-zinc-500 whitespace-nowrap">May 2025 – Jul 2025</span>
+            </div>
+            
+            <ul class="space-y-3 font-sans text-sm text-zinc-400">
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-cyan font-bold mr-1">•</span>
+                <span>Structured, parsed, and scrubbed complex datasets carrying JSON, XML, CSV, and high-density Parquet indices.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-cyan font-bold mr-1">•</span>
+                <span>Conducted statistical revenue trend analyses and analyzed customer churn drivers to improve business retention.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-cyan font-bold mr-1">•</span>
+                <span>Modeled interactive key performance indicator (KPI) dashboards, outputting predictive trends and data modeling.</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 pt-6 border-t border-white/5 mt-6">
+            <span class="px-2 py-0.5 rounded border border-cyber-cyan/30 text-[9px] font-mono text-cyber-cyan bg-cyber-cyan/10">JSON/XML Adaptors</span>
+            <span class="px-2 py-0.5 rounded border border-cyber-cyan/30 text-[9px] font-mono text-cyber-cyan bg-cyber-cyan/10">Revenue Analytics</span>
+            <span class="px-2 py-0.5 rounded border border-cyber-cyan/30 text-[9px] font-mono text-cyber-cyan bg-cyber-cyan/10">KPI Dashboards</span>
+          </div>
+        </div>
+
+        <!-- Algo8AI -->
+        <div class="glass-card p-8 rounded-2xl flex flex-col justify-between reveal group" data-tilt>
+          <div class="space-y-6">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-mono text-xs text-cyber-purple font-bold uppercase tracking-widest mb-1 block">Business Analyst Intern</span>
+                <h3 class="font-display font-bold text-xl text-white">Algo8AI Pvt. Ltd.</h3>
+              </div>
+              <span class="font-mono text-xs text-zinc-500 whitespace-nowrap">Sep 2025 – Mar 2026</span>
+            </div>
+            
+            <ul class="space-y-3 font-sans text-sm text-zinc-400">
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-purple font-bold mr-1">•</span>
+                <span>Designed robust automated extracting, loading, and transforming (ETL) pipeline scripts, reducing manual report operations.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-purple font-bold mr-1">•</span>
+                <span>Collaborated with key factory units to perform comprehensive manufacturing operational efficiency and telemetry analysis.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-cyber-purple font-bold mr-1">•</span>
+                <span>Maintained end-to-end quality assurance monitoring reports and built logical system blueprints to optimize manufacturing workflows.</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 pt-6 border-t border-white/5 mt-6">
+            <span class="px-2 py-0.5 rounded border border-cyber-purple/30 text-[9px] font-mono text-cyber-purple bg-cyber-purple/10">ETL Pipelines</span>
+            <span class="px-2 py-0.5 rounded border border-cyber-purple/30 text-[9px] font-mono text-cyber-purple bg-cyber-purple/10">Automation Scripts</span>
+            <span class="px-2 py-0.5 rounded border border-cyber-purple/30 text-[9px] font-mono text-cyber-purple bg-cyber-purple/10">Industrial Telemetry</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CERTIFICATIONS INF-TICKER ==================== -->
+  <section id="certifications" class="relative py-20 px-6 lg:px-12 z-10 bg-cyber-darker bg-opacity-35 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-purple select-none font-semibold">06 // VERIFIED LEDGERS</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Professional Certifications</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-purple to-cyber-pink"></div>
+      </div>
+
+      <!-- Linear infinite scrolling wrapper -->
+      <div class="relative w-full overflow-hidden py-4">
+        <div id="certifications-track" class="flex space-x-6 w-max items-center animate-[scroll_30s_linear_infinite] hover:[animation-play-state:paused]">
+          
+          <!-- Card 1 -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-blue shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-blue/10 flex items-center justify-center text-cyber-blue text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">Deloitte Data Analytics</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Deloitte Virtual Experience</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-cyan shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan text-xl">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">Tata Data Visualisation</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Tata Tech Virtual Project</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-purple shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-purple/10 flex items-center justify-center text-cyber-purple text-xl">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">MS Excel Masterclass</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Udemy Professional Program</p>
+            </div>
+          </div>
+
+          <!-- DUPLICATE SET to guarantee seamless looping -->
+          <!-- Card 1 Duplicate -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-blue shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-blue/10 flex items-center justify-center text-cyber-blue text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">Deloitte Data Analytics</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Deloitte Virtual Experience</p>
+            </div>
+          </div>
+
+          <!-- Card 2 Duplicate -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-cyan shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan text-xl">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">Tata Data Visualisation</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Tata Tech Virtual Project</p>
+            </div>
+          </div>
+
+          <!-- Card 3 Duplicate -->
+          <div class="glass-card flex items-center space-x-4 p-6 rounded-xl w-80 shrink-0 border-l-4 border-l-cyber-purple shadow-lg hover:translate-y-[-2px] transition-all">
+            <div class="w-12 h-12 rounded-lg bg-cyber-purple/10 flex items-center justify-center text-cyber-purple text-xl">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-sm">MS Excel Masterclass</h3>
+              <p class="font-mono text-[10px] text-zinc-500">Udemy Professional Program</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== LEADERSHIP & ACTIVITIES ==================== -->
+  <section class="relative py-28 px-6 lg:px-12 z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-pink select-none font-semibold">07 // OUTSIDE LAB METRICS</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Leadership & Activities</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-pink to-cyber-purple"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Role 1 -->
+        <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-48 relative reveal group overflow-hidden" data-tilt>
+          <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-blue/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+          <div>
+            <i class="fa-solid fa-users text-2xl text-cyber-blue mb-4 block group-hover:scale-110 transition-transform"></i>
+            <h3 class="font-display font-bold text-white text-[15px] leading-tight">Training & Placement Cell Coordinator</h3>
+          </div>
+          <span class="font-mono text-[10px] text-zinc-500">MITS GWALIOR</span>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-48 relative reveal group overflow-hidden" data-tilt>
+          <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-cyan/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+          <div>
+            <i class="fa-solid fa-terminal text-2xl text-cyber-cyan mb-4 block group-hover:scale-110 transition-transform"></i>
+            <h3 class="font-display font-bold text-white text-[15px] leading-tight">Competitive Programming Coordinator</h3>
+          </div>
+          <span class="font-mono text-[10px] text-zinc-500">MITS GWALIOR</span>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-48 relative reveal group overflow-hidden" data-tilt>
+          <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-purple/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+          <div>
+            <i class="fa-solid fa-robot text-2xl text-cyber-purple mb-4 block group-hover:scale-110 transition-transform"></i>
+            <h3 class="font-display font-bold text-white text-[15px] leading-tight">Robo Quiz Event Organizing Member</h3>
+          </div>
+          <span class="font-mono text-[10px] text-zinc-500">EVENT LOG_OK</span>
+        </div>
+
+        <!-- Role 4 -->
+        <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-48 relative reveal group overflow-hidden" data-tilt>
+          <div class="absolute inset-x-0 bottom-0 h-[2px] bg-cyber-pink/50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+          <div>
+            <i class="fa-solid fa-flag text-2xl text-cyber-pink mb-4 block group-hover:scale-110 transition-transform"></i>
+            <h3 class="font-display font-bold text-white text-[15px] leading-tight">Green House School Captain</h3>
+          </div>
+          <span class="font-mono text-[10px] text-zinc-500">LEADERSHIP LOG</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== DYNAMIC CONTACT GATEWAY ==================== -->
+  <section id="contact" class="relative py-28 px-6 lg:px-12 z-10 bg-cyber-darker bg-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-left mb-16 space-y-2 reveal">
+        <span class="font-mono text-xs tracking-[0.2em] text-cyber-cyan select-none font-semibold">08 // TRANSMISSION TERMINAL</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Initiate Secure Connection</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-cyber-cyan to-cyber-blue"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Contact details -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="glass-card p-8 rounded-xl relative overflow-hidden">
+            <h3 class="font-display font-bold text-lg text-white mb-6">Physical Gateway Ports</h3>
+            
+            <div class="space-y-6 font-mono text-xs text-zinc-400">
+              <a href="mailto:kp961704@gmail.com" class="flex items-center space-x-3 hover:text-cyber-cyan transition-colors group" data-interactive>
+                <div class="w-8 h-8 rounded bg-zinc-900 border border-white/5 flex items-center justify-center text-cyber-cyan group-hover:border-cyber-cyan/50">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-[9px] text-zinc-500">EMAIL LINK</p>
+                  <p class="text-white text-sm font-sans font-medium">kp961704@gmail.com</p>
+                </div>
+              </a>
+
+              <a href="tel:+919617049931" class="flex items-center space-x-3 hover:text-cyber-cyan transition-colors group" data-interactive>
+                <div class="w-8 h-8 rounded bg-zinc-900 border border-white/5 flex items-center justify-center text-cyber-cyan group-hover:border-cyber-cyan/50">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-[9px] text-zinc-500">VOICE COMMUNICATIONS</p>
+                  <p class="text-white text-sm font-sans font-medium">+91 9617049931</p>
+                </div>
+              </a>
+
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded bg-zinc-900 border border-white/5 flex items-center justify-center text-cyber-cyan">
+                  <i class="fa-solid fa-map-pin"></i>
+                </div>
+                <div>
+                  <p class="text-[9px] text-zinc-500">COORDINATE STATION</p>
+                  <p class="text-white text-sm font-sans font-medium">Gwalior, Madhya Pradesh, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick status matrix -->
+          <div class="glass-card p-6 rounded-lg font-mono text-[10px] space-y-2">
+            <div class="flex justify-between">
+              <span class="text-zinc-500">IOT NET INDEX:</span>
+              <span class="text-cyber-cyan font-bold">NODE_082_CONNECTED</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">DECRYPTED LEVEL:</span>
+              <span class="text-cyber-purple font-bold">ROOT_VISITOR</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">EST TIME OUT:</span>
+              <span class="text-cyber-pink font-bold">299.88s STANDBY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glassmorphic form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="cyber-contact" class="glass-card p-8 rounded-2xl relative space-y-6" onsubmit="event.preventDefault(); triggerMessageTransmit();">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Name -->
+              <div class="space-y-1 relative group">
+                <label for="contact-name" class="font-mono text-[9px] text-zinc-500 block uppercase tracking-widest group-focus-within:text-cyber-cyan">Sender Identity</label>
+                <input id="contact-name" type="text" placeholder="Type your name..." required class="w-full bg-cyber-black/40 border border-white/10 rounded px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan text-sm tracking-wider" data-interactive>
+              </div>
+              <!-- Email -->
+              <div class="space-y-1 relative group">
+                <label for="contact-email" class="font-mono text-[9px] text-zinc-500 block uppercase tracking-widest group-focus-within:text-cyber-purple">Sub-Channel Email</label>
+                <input id="contact-email" type="email" placeholder="example@domain.com" required class="w-full bg-cyber-black/40 border border-white/10 rounded px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-cyber-purple focus:ring-1 focus:ring-cyber-purple text-sm tracking-wider" data-interactive>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="space-y-1 relative group">
+              <label for="contact-message" class="font-mono text-[9px] text-zinc-500 block uppercase tracking-widest group-focus-within:text-cyber-pink">Payload Bytes (Message)</label>
+              <textarea id="contact-message" rows="5" placeholder="State your requirements..." required class="w-full bg-cyber-black/40 border border-white/10 rounded px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-cyber-pink focus:ring-1 focus:ring-cyber-pink text-sm tracking-wider resize-none" data-interactive></textarea>
+            </div>
+
+            <!-- Sending Terminal Logs -->
+            <div id="contact-transmission-shell" class="hidden text-[9px] font-mono p-3 rounded border border-white/5 bg-black/50 text-zinc-400 space-y-1">
+              <div>&gt; resolving email exchange target...</div>
+            </div>
+
+            <!-- Submit button -->
+            <button id="send-button" type="submit" class="w-full py-4 rounded bg-gradient-to-r from-cyber-cyan to-cyber-blue hover:from-cyber-purple hover:to-cyber-pink text-cyber-black hover:text-white font-display font-bold text-xs uppercase tracking-widest transition-all hover:shadow-[0_0_20px_rgba(157,78,221,0.4)] focus:outline-none flex items-center justify-center space-x-2" data-interactive>
+              <i class="fa-solid fa-satellite-dish animate-pulse"></i>
+              <span>TRANSMIT PACKETS</span>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PREMIUM SYSTEM FOOTER ==================== -->
+  <footer class="relative py-12 px-6 lg:px-12 z-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-[10px] text-zinc-500">
+      
+      <!-- System check labels -->
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-cyber-cyan inline-block animate-ping"></span>
+        <span class="tracking-widest">Designed & Developed by Kunal Pawar</span>
+      </div>
+
+      <!-- Links & Copyright -->
+      <div class="flex items-center space-x-4">
+        <span>© 2026 KP. REPLICAS SECURE.</span>
+        <a href="#home" class="hover:text-cyber-cyan transition-colors" data-interactive>TOP_VECTOR 🡡</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== CORE INTERACTIVE JAVASCRIPT ==================== -->
+  <script type="text/javascript">
+    
+    // Custom cursor variables
+    const cursorOuter = document.getElementById('cursor-outer');
+    const cursorInner = document.getElementById('cursor-inner');
+    let mX = 0, mY = 0, cX = 0, cY = 0;
+
+    // Track mouse coordinates
+    document.addEventListener('mousemove', (e) => {
+      mX = e.clientX;
+      mY = e.clientY;
+      if(cursorInner.style.opacity === '0') {
+        cursorInner.style.opacity = '1';
+        cursorOuter.style.opacity = '1';
+      }
+    });
+
+    // Animate outer cursor pointer loop with linear interpolation
+    function updateCursor() {
+      cX += (mX - cX) * 0.15;
+      cY += (mY - cY) * 0.15;
+      cursorInner.style.left = `${mX}px`;
+      cursorInner.style.top = `${mY}px`;
+      cursorOuter.style.left = `${cX}px`;
+      cursorOuter.style.top = `${cY}px`;
+      requestAnimationFrame(updateCursor);
+    }
+    requestAnimationFrame(updateCursor);
+
+    // Dynamic hover scaling triggers on hover tags
+    const interactiveElements = document.querySelectorAll('[data-interactive]');
+    interactiveElements.forEach(elem => {
+      elem.addEventListener('mouseenter', () => {
+        cursorOuter.classList.add('w-12', 'h-12', 'border-cyber-cyan', 'bg-cyber-cyan/10');
+        cursorInner.classList.add('bg-white');
+      });
+      elem.addEventListener('mouseleave', () => {
+        cursorOuter.classList.remove('w-12', 'h-12', 'border-cyber-cyan', 'bg-cyber-cyan/10');
+        cursorInner.classList.remove('bg-white');
+      });
+    });
+
+    // ---------------- MOBILE NAVBAR PANEL CONTROLLER ----------------
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let isMenuOpen = false;
+
+    mobileToggle.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      const spans = mobileToggle.querySelectorAll('span');
+      if (isMenuOpen) {
+        spans[0].style.transform = 'rotate(45deg) translate(2px, 2px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(2px, -2px)';
+        mobileMenu.style.opacity = '1';
+        mobileMenu.style.pointerEvents = 'all';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+        mobileMenu.style.opacity = '0';
+        mobileMenu.style.pointerEvents = 'none';
+      }
+    });
+
+    // Auto-close menu on anchor clicks
+    mobileMenu.querySelectorAll('.mobile-item').forEach(item => {
+      item.addEventListener('click', () => {
+        isMenuOpen = false;
+        const spans = mobileToggle.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+        mobileMenu.style.opacity = '0';
+        mobileMenu.style.pointerEvents = 'none';
+      });
+    });
+
+    // ---------------- BOOT LOADING SEQUENCE CONTROLLERS ----------------
+    const loaderScreen = document.getElementById('loader-screen');
+    const loaderTerminal = document.getElementById('loader-terminal-lines');
+    const loaderPercentage = document.getElementById('loader-percentage');
+    const loaderProgressBar = document.getElementById('loader-progress-bar');
+
+    const loaderMsgs = [
+      "SYNCHRONIZING REPOSITORY INDEX...",
+      "STREAMING SPATIAL MESH CHANNELS...",
+      "TUNING METRIC TRANSFORM ADAPTORS...",
+      "ESTABLISHING SECURE GATEWAYS...",
+      "GRID STABILIZED // DIRECT CORE SECURE"
+    ];
+
+    let loaderProgress = 0;
+    let messageIndex = 0;
+
+    const interval = setInterval(() => {
+      loaderProgress += Math.floor(Math.random() * 8) + 3;
+      if (loaderProgress > 100) loaderProgress = 100;
+      
+      loaderPercentage.textContent = `${loaderProgress}%`;
+      loaderProgressBar.style.width = `${loaderProgress}%`;
+
+      // Draw random simulated terminal records
+      if (loaderProgress % 20 === 0 && messageIndex < loaderMsgs.length) {
+        const row = document.createElement('div');
+        row.textContent = `> ${loaderMsgs[messageIndex]}`;
+        loaderTerminal.appendChild(row);
+        messageIndex++;
+      }
+
+      if (loaderProgress === 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+          gsap.to(loaderScreen, {
+            translateY: "-100%",
+            duration: 0.8,
+            ease: "power3.inOut",
+            onComplete: () => {
+              loaderScreen.remove();
+              triggerHeroReveal();
+            }
+          });
+        }, 600);
+      }
+    }, 120);
+
+    // ---------------- ACTIVE NAV SECTION MARKER CORPS ----------------
+    const navIndicator = document.getElementById('nav-indicator');
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('section');
+
+    function highlightNav() {
+      let scrollPosition = window.scrollY + 120;
+      
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
+        
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          navItems.forEach(item => {
+            item.classList.remove('text-cyber-cyan', 'font-semibold');
+            if (item.getAttribute('href') === `#${id}`) {
+              item.classList.add('text-cyber-cyan', 'font-semibold');
+              
+              // Slide Nav Line indicator
+              const rect = item.getBoundingClientRect();
+              const parentRect = item.parentElement.getBoundingClientRect();
+              navIndicator.style.left = `${rect.left - parentRect.left}px`;
+              navIndicator.style.width = `${rect.width}px`;
+              navIndicator.style.opacity = '1';
+            }
+          });
+        }
+      });
+    }
+    window.addEventListener('scroll', highlightNav);
+    window.addEventListener('resize', highlightNav);
+
+    // ---------------- DYNAMIC WORD TYPING ENGINE ----------------
+    function startTyping() {
+      const element = document.getElementById('dynamic-typing');
+      const strings = JSON.parse(element.getAttribute('data-typing-strings'));
+      let strIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function type() {
+        const currentString = strings[strIdx];
+        if (isDeleting) {
+          element.textContent = currentString.substring(0, charIdx - 1);
+          charIdx--;
+        } else {
+          element.textContent = currentString.substring(0, charIdx + 1);
+          charIdx++;
+        }
+
+        let speed = isDeleting ? 40 : 85;
+
+        if (!isDeleting && charIdx === currentString.length) {
+          speed = 2200; // Hold full word
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          strIdx = (strIdx + 1) % strings.length;
+          speed = 400; // Delay before starting next word
+        }
+
+        setTimeout(type, speed);
+      }
+      type();
+    }
+
+    // ---------------- MULTI-MODULE INTERACTIVE PROJECTS LABS ----------------
+    
+    // Project A: IoT Agri Controller Simulation
+    const moistureRange = document.getElementById('moisture-range');
+    const moistureVal = document.getElementById('moisture-val');
+    const pumpStatus = document.getElementById('pump-status');
+    const rainTrigger = document.getElementById('rain-trigger');
+    const agriAlert = document.getElementById('agri-alert');
+    const agriStatus = document.getElementById('agri-status');
+    const agriConsole = document.getElementById('agri-console');
+    
+    moistureRange.addEventListener('input', (e) => {
+      const val = e.target.value;
+      moistureVal.textContent = `${val}%`;
+      updateAgriMetrics(val, false);
+    });
+
+    let rainOn = false;
+    rainTrigger.addEventListener('click', () => {
+      rainOn = !rainOn;
+      if (rainOn) {
+        rainTrigger.textContent = "Close Rain Shield";
+        moistureRange.value = 85;
+        moistureVal.textContent = "85%";
+        agriAlert.textContent = "SHIELD: ACTIVE_CLOSE";
+        agriAlert.className = "px-3 py-1.5 rounded bg-cyber-pink/10 border border-cyber-pink/20 text-cyber-pink text-[10px] uppercase font-bold";
+        updateAgriMetrics(85, true);
+      } else {
+        rainTrigger.textContent = "Toggle Synthetic Rain";
+        moistureRange.value = 40;
+        moistureVal.textContent = "40%";
+        agriAlert.textContent = "RAIN_SHIELD: OPEN";
+        agriAlert.className = "px-3 py-1.5 rounded bg-zinc-800 text-zinc-500 border border-zinc-700 text-[10px] uppercase font-bold cursor-not-allowed";
+        updateAgriMetrics(40, false);
+      }
+    });
+
+    function updateAgriMetrics(moisture, shieldOn) {
+      const log = document.createElement('div');
+      let pumpState = "OFF";
+      
+      if (moisture < 35) {
+        pumpState = "ACTIVE";
+        pumpStatus.textContent = "PUMPING";
+        pumpStatus.className = "px-2 py-1 rounded bg-cyber-cyan/10 text-cyber-cyan font-bold border border-cyber-cyan/50 text-center uppercase animate-pulse";
+        agriStatus.className = "text-cyber-pink flex items-center gap-1 font-bold";
+        agriStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cyber-pink animate-ping"></span>SYSTEM: CRITICAL_DRY`;
+      } else {
+        pumpStatus.textContent = "IDLE";
+        pumpStatus.className = "px-2 py-1 rounded bg-zinc-800 text-zinc-400 font-bold border border-zinc-700 text-center uppercase";
+        agriStatus.className = "text-cyber-cyan flex items-center gap-1";
+        agriStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan"></span>STANDBY_OK`;
+      }
+      
+      agriConsole.innerHTML = `INSERT INTO telemetry_log(moisture, pump, shield) VALUES(${moisture}, '${pumpState}', ${shieldOn ? 'TRUE' : 'FALSE'});`;
+    }
+
+    // Project B: Fully functional Todo List sandbox list
+    const todoInput = document.getElementById('todo-input');
+    const todoAdd = document.getElementById('todo-add');
+    const todoBox = document.getElementById('todo-box');
+
+    todoAdd.addEventListener('click', addSandboxTodo);
+    todoInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') addSandboxTodo(); });
+
+    function addSandboxTodo() {
+      const task = todoInput.value.trim();
+      if (!task) return;
+      
+      const item = document.createElement('div');
+      item.className = "flex items-center justify-between p-2 border border-white/5 bg-cyber-black/50 rounded text-[11px] opacity-0 translate-y-2 transition-all duration-300";
+      item.innerHTML = `
+        <div class="flex items-center space-x-2 animate-pulse-slow">
+          <input type="checkbox" class="accent-cyber-purple" onchange="toggleTodoComplete(this)">
+          <span>${task}</span>
+        </div>
+        <button class="text-zinc-600 hover:text-cyber-pink" data-interactive onclick="this.parentElement.remove()"><i class="fa-solid fa-trash-can"></i></button>
+      `;
+      todoBox.appendChild(item);
+      todoInput.value = '';
+      
+      // smooth reveal animation
+      setTimeout(() => {
+        item.classList.remove('opacity-0', 'translate-y-2');
+      }, 50);
+    }
+
+    function toggleTodoComplete(checkbox) {
+      const text = checkbox.nextElementSibling;
+      if (checkbox.checked) {
+        text.className = "text-zinc-500 line-through";
+      } else {
+        text.className = "text-zinc-300";
+      }
+    }
+
+    // Project C: Power BI Dashboard visual switching animations
+    const chartFilters = document.querySelectorAll('#chart-filters button');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const bar3 = document.getElementById('bar-3');
+    const bar4 = document.getElementById('bar-4');
+    const revenueSum = document.getElementById('revenue-sum');
+
+    chartFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        chartFilters.forEach(b => b.className = "px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px]");
+        btn.className = "px-1.5 py-0.5 rounded bg-cyber-pink text-white text-[9px]";
+        
+        const filter = btn.getAttribute('data-filter');
+        if (filter === 'east') {
+          gsap.to(bar1, { height: "70px", duration: 0.5 });
+          gsap.to(bar2, { height: "45px", duration: 0.5 });
+          gsap.to(bar3, { height: "85px", duration: 0.5 });
+          gsap.to(bar4, { height: "95px", duration: 0.5 });
+          revenueSum.textContent = "$420K INC";
+        } else {
+          gsap.to(bar1, { height: "35px", duration: 0.5 });
+          gsap.to(bar2, { height: "80px", duration: 0.5 });
+          gsap.to(bar3, { height: "40px", duration: 0.5 });
+          gsap.to(bar4, { height: "115px", duration: 0.5 });
+          revenueSum.textContent = "$365K INC";
+        }
+      });
+    });
+
+    // Project D: Simulated Python CRUD shell logging
+    const logContainer = document.getElementById('python-log');
+    const shellCrud = document.getElementById('shell-crud');
+    const shellBank = document.getElementById('shell-bank');
+
+    shellCrud.addEventListener('click', () => {
+      simLog(`> [INIT] scanning path mits_student_db.dat...`);
+      setTimeout(() => simLog(`> reading 143 block nodes... OK`), 300);
+      setTimeout(() => simLog(`> encrypted block verified index 0x9321A`), 600);
+      setTimeout(() => simLog(`> CRUD action: synced successfully.`), 900);
+    });
+
+    shellBank.addEventListener('click', () => {
+      simLog(`> [BANK] create_account --holder "Kunal" --amount 8.02`);
+      setTimeout(() => simLog(`> writing static indices to records.csv...`), 300);
+      setTimeout(() => simLog(`> generating index hash mapping block...`), 600);
+      setTimeout(() => simLog(`> account #961704 created... SUCCESS`), 900);
+    });
+
+    function simLog(msg) {
+      const node = document.createElement('div');
+      node.className = "text-cyber-blue font-mono";
+      node.innerHTML = msg;
+      logContainer.appendChild(node);
+      logContainer.scrollTop = logContainer.scrollHeight;
+    }
+
+    // ---------------- SECTIONS ENTRANCE SEQUENCING ----------------
+    function triggerHeroReveal() {
+      // Begin standard typing sub-headlines
+      startTyping();
+      
+      // GSAP entrance cascade
+      gsap.from('#home h1', { opacity: 0, y: 30, duration: 0.8, ease: "power3.out" });
+      gsap.from('#home p', { opacity: 0, y: 35, duration: 0.8, delay: 0.2, ease: "power3.out" });
+      gsap.from('#home gap-4, #home a, #home flex', { opacity: 0, y: 30, duration: 0.8, delay: 0.4, stagger: 0.1 });
+    }
+
+    // ---------------- SCROLL ROTATION REVEALS & ACTIVE INTERACTIVE SHADOWS ----------------
+    window.addEventListener('load', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      
+      // Auto anim numeric counter nodes on scrolls
+      const counters = document.querySelectorAll('.scroll-counter');
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        gsap.to(counter, {
+          scrollTrigger: {
+            trigger: counter,
+            start: "top 90%",
+            toggleActions: "play none none none"
+          },
+          innerHTML: target,
+          duration: 1.8,
+          ease: "power2.out",
+          roundProps: "innerHTML"
+        });
+      });
+
+      // Animated scrolling node fills for the academic timeline bar
+      gsap.to('#timeline-scroll-bar', {
+        scrollTrigger: {
+          trigger: '#timeline-scroll-bar',
+          start: "top 70%",
+          end: "bottom 30%",
+          scrub: true
+        },
+        height: "100%",
+        ease: "none"
+      });
+      
+      // General section slide ups
+      const revealNodes = document.querySelectorAll('.reveal');
+      revealNodes.forEach(node => {
+        gsap.from(node, {
+          scrollTrigger: {
+            trigger: node,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          },
+          opacity: 0,
+          y: 25,
+          duration: 0.75,
+          ease: "power2.out"
+        });
+      });
+    });
+
+    // ---------------- CONTACT TRANSMITTING SYSTEM ----------------
+    function triggerMessageTransmit() {
+      const log = document.getElementById('contact-transmission-shell');
+      const btn = document.getElementById('send-button');
+      
+      log.classList.remove('hidden');
+      log.innerHTML = `<div>&gt; [INIT] loading secure transmitter...</div>`;
+      
+      setTimeout(() => {
+        log.innerHTML += `<div>&gt; packaging form payload bytes...</div>`;
+      }, 500);
+
+      setTimeout(() => {
+        log.innerHTML += `<div>&gt; encryption handshake succeeded.</div>`;
+      }, 1000);
+
+      setTimeout(() => {
+        log.innerHTML += `<div class="text-cyber-cyan font-bold">&gt; TRANSMISSION DELIVERED. KUNAL ENCRYPTED CHANNEL SECURED.</div>`;
+        btn.innerHTML = `<i class="fa-solid fa-check animate-ping"></i><span>SOURCE TRANSMITTED</span>`;
+        btn.disabled = true;
+      }, 1600);
+    }
+
+    // ---------------- HIGH PERFORMANCE INTERACTIVE MESH CANVAS GRID ----------------
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let nodes = [];
+    const maxNodes = 60;
+    const connectionDist = 120;
+    
+    let canvasWidth = canvas.width = window.innerWidth;
+    let canvasHeight = canvas.height = window.innerHeight;
+
+    // Track mouse on canvas pointer
+    let pointerX = -9999, pointerY = -9999;
+    document.addEventListener('mousemove', (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+    });
+    document.addEventListener('mouseleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
+
+    // Create stable coordinates
+    function createNodes() {
+      nodes = [];
+      for (let i = 0; i < maxNodes; i++) {
+        nodes.push({
+          x: Math.random() * canvasWidth,
+          y: Math.random() * canvasHeight,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 2 + 1
+        });
+      }
+    }
+    createNodes();
+
+    // Resize updates
+    window.addEventListener('resize', () => {
+      canvasWidth = canvas.width = window.innerWidth;
+      canvasHeight = canvas.height = window.innerHeight;
+      createNodes();
+    });
+
+    // Continuous frames execution loop
+    function drawGridFrame() {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      
+      // Update and Draw points
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        
+        n.x += n.vx;
+        n.y += n.vy;
+        
+        // Boundaries bounce
+        if (n.x < 0 || n.x > canvasWidth) n.vx *= -1;
+        if (n.y < 0 || n.y > canvasHeight) n.vy *= -1;
+        
+        // Attraction to mouse coordinate
+        if (pointerX > 0) {
+          const dx = pointerX - n.x;
+          const dy = pointerY - n.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 180) {
+            n.x += (dx / dist) * 0.35;
+            n.y += (dy / dist) * 0.35;
+          }
+        }
+        
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 210, 255, 0.4)`;
+        ctx.fill();
+        
+        // Draw connection cords
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const dx = n.x - n2.x;
+          const dy = n.y - n2.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          
+          if (dist < connectionDist) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(n2.x, n2.y);
+            // Opacity is proportional to distance
+            const alpha = (1 - dist / connectionDist) * 0.15;
+            ctx.strokeStyle = `rgba(157, 78, 221, ${alpha})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+
+        // Draw connections directly to active mouse cursor
+        if (pointerX > 0) {
+          const dx = n.x - pointerX;
+          const dy = n.y - pointerY;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointerX, pointerY);
+            const alpha = (1 - dist / 120) * 0.12;
+            ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+      
+      requestAnimationFrame(drawGridFrame);
+    }
+    requestAnimationFrame(drawGridFrame);
+
+    // ---------------- ACTIVE 3D INTERACTIVE CARDS TILT ----------------
+    const tiltCards = document.querySelectorAll('[data-tilt]');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xc = rect.width / 2;
+        const yc = rect.height / 2;
+        const tiltX = (yc - y) / 10;
+        const tiltY = (x - xc) / 10;
+        card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // Simulated responsive network latency clock ticks
+    setInterval(() => {
+      const rate = document.getElementById('ping-rate');
+      if (rate) {
+        rate.textContent = `${Math.floor(Math.random() * 8) + 8} ms`;
+      }
+    }, 4000);
+
+  </script>
+</body>
+</html>
